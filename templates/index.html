@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Counter</title>
+</head>
+<body>
+    <h1>My View Counter</h1>
+    <p style='font-size:100px'>You are visitor {{count}}!</p>
+    {% if not count % 10 %}
+        <h2>Congratulations!! 🎉🎉🎉</h2>
+        <p>You are visitor 20! You've won $1,000,000</p>
+    {% else %}
+        <p>One more than the number is {{count + 1}}!</p>
+        <p>One less than the number is {{count - 1}}!</p>
+        <p>3 times the number is {{count * 3}}!</p>
+        <p>The number to the power of itself is {{count ** count}}!</p>
+    {% endif %}
+    <h2>Maria's Shop</h2>
+    <table>
+        <th>
+            <td>Name</td>
+            <td>Price</td>
+            <td>Available</td>
+        </th>
+        <tbody>
+            {% for item in products %}
+                <tr>
+                    <td></td>
+                    <td>{{item['name']}}</td>
+                    <td>${{item['price']}}.00</td>
+                    {% if item['available'] == 0 %}
+                        <td>Out of stock</td>
+                    {% else %}
+                        <td>{{item['available']}}</td>
+                    {% endif %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>
+
+
